@@ -1,7 +1,7 @@
 from typing import Generator, TypeAlias
 import random
 
-Genex5 = Generator[tuple[str,str], None, None]
+Genex5: TypeAlias = Generator[tuple[str,str], None, None]
 def gen_event() -> Genex5:
     players = ["bob", "alice", "dylan", "charlie"]
     actions = ["run", "eat", "sleep", "grab", "move", "climb", "use", "release"]
