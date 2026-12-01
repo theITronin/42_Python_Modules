@@ -23,6 +23,9 @@ def main() -> None:
             print(f"Quantity error for 'key': {e}")
         except IndexError:
             print(f"Error - invalid parameter '{arg[0]}'")
+    if (len(inventory) == 0):
+        print("Inventory empty")
+        return None
     print(f"Got inventory: {inventory}")
     keys = list(inventory.keys())
     print(f"Item list: {keys}")
