@@ -1,7 +1,7 @@
 import sys
 
 
-def check_repeat(arg: str, inventory: dict):
+def check_repeat(arg: str, inventory: dict[str, int]) -> bool:
     for key in inventory:
         if key == arg:
             return True
@@ -11,7 +11,7 @@ def check_repeat(arg: str, inventory: dict):
 def main() -> None:
     print("=== Inventory System Analysis ===")
 
-    inventory = {}
+    inventory: dict[str, int] = {}
     for args in sys.argv[1:]:
         arg = args.split(":")
         try:

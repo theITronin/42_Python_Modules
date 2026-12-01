@@ -1,8 +1,8 @@
 import sys
 
 
-def process_lst(args_len: int) -> list:
-    my_lst = []
+def process_lst(args_len: int) -> list[int]:
+    my_lst: list[int] = []
     if (args_len == 1):
         return (my_lst)
     for args in sys.argv[1:]:
@@ -30,6 +30,7 @@ def main() -> None:
     print(f"High score: {max(my_lst)}")
     print(f"Low score: {min(my_lst)}")
     print(f"Score range: {max(my_lst) - min(my_lst)}")
-    
+
+
 if __name__ == "__main__":
     main()

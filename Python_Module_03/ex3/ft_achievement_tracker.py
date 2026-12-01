@@ -1,9 +1,10 @@
 import random
 
 
-def get_player_achievements(achievements: list) -> set:
-    k = random.randint(1 ,len(achievements))
-    return (random.sample(achievements, k))
+def get_player_achievements(achievements: list[str]) -> set[str]:
+    k = random.randint(1, len(achievements))
+    player_set = set(random.sample(achievements, k))
+    return (player_set)
 
 
 def main() -> None:
@@ -20,8 +21,7 @@ def main() -> None:
     print(f"Player Bob: {bob}")
     print(f"Player Charlie: {charlie}")
     print(f"Player Dylan: {dylan}")
-    
-    
+
     print(f"\nAll distinct achievements: {alice | bob | charlie | dylan}")
     print(f"\nCommon achievements: {alice & bob & charlie & dylan}")
     print(f"\nOnly Alice has: {alice - (bob | charlie | dylan)}")
