@@ -9,7 +9,7 @@ def main() -> None:
     print("=== Cyber Archives Recovery ===")
     print(f"Accesing file '{sys.argv[1]}'")
     try:
-        file: IO = open(sys.argv[1], "r")
+        file: IO[str] = open(sys.argv[1], "r")
     except OSError as e:
         print(f"Error opening file '{sys.argv[1]}': {e}\n")
         return None

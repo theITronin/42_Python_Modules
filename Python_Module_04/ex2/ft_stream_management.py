@@ -2,16 +2,16 @@ import sys
 from typing import IO
 
 
-def open_file(file_name: str, o_mode: str) -> IO | None:
+def open_file(file_name: str, o_mode: str) -> IO[str] | None:
     try:
-        file: IO = open(file_name, o_mode)
+        file: IO[str] = open(file_name, o_mode)
     except OSError as e:
         sys.stderr.write(f"[STDERR] Error opening file '{file_name}': {e}\n")
         return None
     return file
 
 
-def dump_content(content: str):
+def dump_content(content: str) -> None:
     print("---\n")
     print(content)
     print("---")

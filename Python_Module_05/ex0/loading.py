@@ -1,7 +1,7 @@
 from importlib import util, import_module
 
 
-def check_package(pkg_name, description) -> bool:
+def check_package(pkg_name: str, description: str) -> bool:
     if util.find_spec(pkg_name):
         package = import_module(pkg_name)
         version = getattr(package, "__version__", "Unknown")
