@@ -9,7 +9,7 @@ except ImportError:
     print("To installl python-dotenv, run:")
     print("python3 -m venv lab_env")
     print("source lab_env/bin/activate")
-    print("pip instal -r ex1/requirements.txt")
+    print("pip install -r ex1/requirements.txt")
     sys.exit(1)
 
 
