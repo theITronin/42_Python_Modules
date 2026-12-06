@@ -1,4 +1,6 @@
-import sys, os, site
+import sys
+import os
+import site
 
 
 def check_venv() -> bool:
@@ -6,7 +8,7 @@ def check_venv() -> bool:
 
 
 def print_is_venv() -> None:
-    print(f"Virtual Environment: {os.path.basename(sys.prefix)}")   
+    print(f"Virtual Environment: {os.path.basename(sys.prefix)}")
     print(f"Environment Path: {sys.prefix}")
     print("\nSUCCESS: You are working in an isolated enviroment!")
     print("Safe to install reagents without affecting\nthe global system.")
@@ -35,7 +37,6 @@ def main() -> None:
         print_is_venv()
     else:
         print_is_not_venv()
-        
 
 
 if __name__ == "__main__":
