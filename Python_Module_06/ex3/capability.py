@@ -3,7 +3,7 @@ from .creature import Creature
 
 class TransformCapability(ABC):
     def __init__(self) -> None:
-        transformed = False
+        self.transformed = False
     
     @abstractmethod 
     def transform(self) -> str:
@@ -19,15 +19,15 @@ class Shiftling(Creature, TransformCapability):
         TransformCapability.__init__(self)
 
     def transform(self) -> str:
-        self.transform = True
+        self.transformed = True
         return f"{self.name} shifts into a sharper form!"
 
     def revert(self) -> str:
-        self.transform = False
+        self.transformed = False
         return f"{self.name} returns to normal."
 
     def attack(self) -> str:
-        if self.transform == True:
+        if self.transformed == True:
             return f"{self.name} performs a boosted strike!"
         return f"{self.name} attacks normally."
 
@@ -37,14 +37,14 @@ class Morphagon(Creature, TransformCapability):
         TransformCapability.__init__(self)
 
     def transform(self) -> str:
-        self.transform = True
+        self.transformed = True
         return f"{self.name} morphs into a dragonic battle form!"
 
     def revert(self) -> str:
-        self.transform = False
+        self.transformed = False
         return f"{self.name} Morphagon stabilizes its form."
 
     def attack(self) -> str:
-        if self.transform == True:
+        if self.transformed == True:
             return f"{self.name} unleashes a devastating morph strike!"
         return f"{self.name} attacks normally."
