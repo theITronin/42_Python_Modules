@@ -17,7 +17,6 @@ class CSVExport:
 
 
 class JSONExport:
-
     def process_output(self, data: list[tuple[int, str]]) -> None:
         if not data:
             raise ValueError("No data to export")
@@ -26,7 +25,6 @@ class JSONExport:
         for item in data:
             items.append(f'"item_{item[0]}": "{item[1]}"')
         print("{" + ", ".join(items) + "}")
-            
 
 
 class DataProcessor(ABC):
@@ -177,25 +175,25 @@ class DataStream:
                 print(f"{name}: total {total} items processed, "
                       f"remaining {remaining} on processor")
 
-    def output_pipeline(self, nb:int, plugin: ExportPlugin) -> None:
+    def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
         for proc in self._procs:
             list_data = []
             try:
                 for i in range(nb):
                     list_data.append(proc.output())
-            except ValueError:   
+            except ValueError:
                 pass
             if list_data:
                 plugin.process_output(list_data)
-                
 
-def  main() -> None:
+
+def main() -> None:
     print("=== Code Nexus - Data Pipeline ===")
-    
+
     print("\nInitialize Data Stream...")
     datastream = DataStream()
     datastream.print_processors_stats()
-    
+
     print("\nRegistering Processors")
     numeric = NumericProcessor()
     datastream.register_processor(numeric)
@@ -203,14 +201,13 @@ def  main() -> None:
     datastream.register_processor(text)
     log = LogProcessor()
     datastream.register_processor(log)
-    
+
     batch = ['Hello world', [3.14, -1, 2.71],
-                [{'log_level': 'WARNING',
-                 'log_message': 'Telnet access! Use ssh instead'},
-                 {'log_level': 'INFO', 'log_message': 'User wil isconnected'}],
-                42,
-                ['Hi', 'five']
-            ]
+             [{'log_level': 'WARNING',
+               'log_message': 'Telnet access! Use ssh instead'},
+              {'log_level': 'INFO', 'log_message': 'User wil isconnected'}],
+             42,
+             ['Hi', 'five']]
     print(f"\nSend first batch of data on stream: {batch}")
     datastream.process_stream(batch)
     datastream.print_processors_stats()
@@ -218,7 +215,7 @@ def  main() -> None:
     print("\nSend 3 processed data from each processor to a CSV plugin:")
     csv = CSVExport()
     datastream.output_pipeline(3, csv)
-    
+
     datastream.print_processors_stats()
 
     batch = [21, ['I love AI', 'LLMs are wonderful', 'Stay healthy'],
@@ -229,7 +226,7 @@ def  main() -> None:
     print(f"\nSend another batch of data: {batch}")
     datastream.process_stream(batch)
     datastream.print_processors_stats()
-    
+
     print("\nSend 5 processed data from each processor to a JSON plugin:")
     json = JSONExport()
     datastream.output_pipeline(5, json)

@@ -1,6 +1,7 @@
 import ex3
 import ex4
 
+
 def main() -> None:
     flamefactory = ex3.FlameFactory()
     transformfactory = ex3.TransformCreatureFactory()
@@ -21,7 +22,7 @@ def main() -> None:
     aggresivestrategy.act(shiftling)
 
     print("\nTournament 1 (error)")
-    print(" [ (Shiftling+Aggresive), (Flameling+Aggresive) ]")   
+    print(" [ (Shiftling+Aggresive), (Flameling+Aggresive) ]")
     print("*** Tournament ***")
     print("2 opponents involved")
     print("\n* Battle *")
@@ -35,8 +36,6 @@ def main() -> None:
     except ex4.InvalidStrategy as e:
         print(f"Battle error, aborting tournament: {e}")
 
-    
-    
 
 if __name__ == "__main__":
     main()

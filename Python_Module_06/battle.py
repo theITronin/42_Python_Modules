@@ -1,5 +1,6 @@
 import ex3
 
+
 def main() -> None:
     print("Testing factory")
     flamefactory = ex3.FlameFactory()
@@ -18,7 +19,7 @@ def main() -> None:
     morphagon = transformfactory.create_evolved()
     print(morphagon.describe())
     print(morphagon.attack())
-    
+
     print("\nTesting battle")
     print(flameling.describe())
     print(" vs.")

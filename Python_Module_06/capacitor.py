@@ -1,4 +1,5 @@
 import ex3
+from ex3.capability import TransformCapability
 
 
 def main() -> None:
@@ -8,17 +9,19 @@ def main() -> None:
     shiftling = transformfactory.create_base()
     print(shiftling.describe())
     print(shiftling.attack())
-    print(shiftling.transform())
-    print(shiftling.attack())
-    print(shiftling.revert())
-    print(" envolved:")
+    if isinstance(shiftling, TransformCapability):
+        print(shiftling.transform())
+        print(shiftling.attack())
+        (shiftling.revert())
+        print(" envolved:")
     morphagon = transformfactory.create_evolved()
     print(morphagon.describe())
     print(morphagon.attack())
-    print(morphagon.transform())
-    print(morphagon.attack())
-    print(morphagon.revert())
-        
+    if isinstance(morphagon, TransformCapability):
+        print(morphagon.transform())
+        print(morphagon.attack())
+        print(morphagon.revert())
+
 
 if __name__ == "__main__":
     main()
